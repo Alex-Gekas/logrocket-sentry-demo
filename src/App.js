@@ -1,23 +1,20 @@
-import logo from './logo.svg';
-import './App.css';
+import React from 'react';
 
 function App() {
+  const triggerError = () => {
+    throw new Error('Test: LogRocket + Sentry integration');
+  };
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div style={{ padding: '40px', fontFamily: 'sans-serif' }}>
+      <h1>LogRocket + Sentry Demo</h1>
+      <p>Click the button below to trigger a test error.</p>
+      <button 
+        onClick={triggerError}
+        style={{ padding: '10px 20px', fontSize: '16px', cursor: 'pointer' }}
+      >
+        Trigger Test Error
+      </button>
     </div>
   );
 }
